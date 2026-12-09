@@ -14,7 +14,14 @@ public final class HudLayer {
     private HudLayer() {
     }
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+    //? if >=26.4 {
+    public static void render(GuiGraphicsExtractor graphics) {
+        CaptionHud.render(new GuiCanvas(graphics, Minecraft.getInstance().font),
+                graphics.deltaTracker().getGameTimeDeltaPartialTick(true));
+    }
+    //?} else {
+    /*public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
         CaptionHud.render(new GuiCanvas(graphics, Minecraft.getInstance().font), delta.getGameTimeDeltaPartialTick(true));
     }
+    *///?}
 }

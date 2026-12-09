@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import org.sawiq.voicetranslate.VoiceTranslate;
+import org.sawiq.voicetranslate.client.compat.WidgetVisibility;
 import org.sawiq.voicetranslate.engine.EngineInstaller;
 import org.sawiq.voicetranslate.engine.LocalEngine;
 
@@ -112,7 +113,7 @@ final class EnginePanel {
             case UNSUPPORTED -> "unavailable";
         };
         button.setMessage(Component.translatable(EngineStatusText.key(this.engine.installer().component(), name)));
-        if (button.visible) {
+        if (WidgetVisibility.isVisible(button)) {
             button.active = state != EngineInstaller.State.UNSUPPORTED
                     && (this.canRemove || state != EngineInstaller.State.INSTALLED);
         }

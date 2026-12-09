@@ -9,6 +9,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import org.sawiq.voicetranslate.VoiceTranslate;
 import org.sawiq.voicetranslate.client.VoiceTranslateClient;
+import org.sawiq.voicetranslate.client.compat.WidgetVisibility;
 import org.sawiq.voicetranslate.config.RecognitionService;
 import org.sawiq.voicetranslate.config.RecognitionSettings;
 import org.sawiq.voicetranslate.config.TranslateConfig;
@@ -169,7 +170,7 @@ final class SpeechTab implements SettingsTab {
         button.setMessage(megabytes == 0
                 ? Component.translatable("voice-translate.models.clean_none")
                 : Component.translatable(isArmed ? "voice-translate.models.clean_confirm" : "voice-translate.models.clean", size));
-        if (button.visible) {
+        if (WidgetVisibility.isVisible(button)) {
             button.active = megabytes > 0;
         }
     }
