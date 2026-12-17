@@ -95,12 +95,16 @@ final class SpeechTab implements SettingsTab {
                         }));
         if (engine.installer().canAddGpuLibraries()) {
             list.text(Component.translatable("voice-translate.engine.gpu_libraries"), UiPaint.DIM);
-            list.row(Button.builder(Component.translatable("voice-translate.engine.gpu_libraries.add"),
-                            pressed -> {
-                                engine.addGpuLibraries();
-                                context.rebuild().run();
-                            })
-                    .bounds(0, 0, SettingsList.CONTROL_WIDTH, SettingsList.WIDGET_HEIGHT).build());
+            if (engine.installer().canInstall()) {
+                list.row(Button.builder(Component.translatable("voice-translate.engine.gpu_libraries.add"),
+                                pressed -> {
+                                    engine.addGpuLibraries();
+                                    context.rebuild().run();
+                                })
+                        .bounds(0, 0, SettingsList.CONTROL_WIDTH, SettingsList.WIDGET_HEIGHT).build());
+            } else {
+                list.text(Component.translatable("voice-translate.engine.gpu_libraries.setup"), UiPaint.DIM);
+            }
         }
         list.text(Component.translatable("voice-translate.engine.explain", downloadSize(engine)), UiPaint.DIM);
         buildStorage(list, engine);

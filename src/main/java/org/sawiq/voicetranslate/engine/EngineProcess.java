@@ -51,7 +51,6 @@ final class EngineProcess {
         if (isRunning()) {
             return;
         }
-        EngineInstaller.refreshBundledFiles();
         Files.createDirectories(EnginePaths.logDirectory());
         Files.createDirectories(this.component.modelsDirectory());
         this.port = freePort();

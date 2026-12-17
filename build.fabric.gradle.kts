@@ -10,6 +10,21 @@ val requiredJava = JavaVersion.VERSION_25
 /** Which voice mod a dev client starts with: -Pvoice=plasmo, or Simple Voice Chat by default. */
 val devVoiceMod = (findProperty("voice") as String?) ?: "svc"
 
+/**
+ * -Pdistribution=curseforge builds the CurseForge jar. CurseForge does not let
+ * a mod download programs, so the engine installer and the engine scripts stay
+ * out and the player installs the engine with the setup in engine-setup/.
+ */
+val isCurseForgeBuild = findProperty("distribution") == "curseforge"
+
+sourceSets.main {
+    java {
+        if (isCurseForgeBuild) {
+            exclude("org/sawiq/voicetranslate/engine/EngineDownloader.java", "org/sawiq/voicetranslate/engine/Archives.java")
+        }
+    }
+}
+
 repositories {
     mavenCentral()
     maven("https://maven.maxhenkel.de/repository/public") { name = "MaxHenkel" }
@@ -78,6 +93,9 @@ tasks {
         filesMatching("fabric.mod.json") { expand(props) }
         filesMatching("*.mixins.json") { expand("java" to "JAVA_${requiredJava.majorVersion}") }
         exclude("META-INF/neoforge.mods.toml")
+        if (isCurseForgeBuild) {
+            exclude("voice-translate-engine/**")
+        }
     }
 
     jar {
@@ -90,6 +108,6 @@ tasks {
         group = "build"
         dependsOn("build")
         from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
-        into(rootProject.layout.projectDirectory.dir("dist"))
+        into(rootProject.layout.projectDirectory.dir(if (isCurseForgeBuild) "dist/curseforge" else "dist"))
     }
 }

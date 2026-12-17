@@ -1,7 +1,9 @@
 package org.sawiq.voicetranslate.client.compat;
 
+import java.net.URI;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -29,6 +31,11 @@ public final class ClientAccess {
         //?} else {
         /*Minecraft.getInstance().setScreen(screen);
         *///?}
+    }
+
+    /** Opens a web page after the game's own "are you sure" screen, which then returns to the current one. */
+    public static void openLink(URI link) {
+        ConfirmLinkScreen.confirmLinkNow(currentScreen(), link);
     }
 
     /** The camera the world is drawn from. */

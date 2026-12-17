@@ -39,6 +39,8 @@
 
 Everything goes into one folder, shared by all your Minecraft instances: `%LOCALAPPDATA%\VoiceTranslateEngine` on Windows, `~/.local/share/voice-translate-engine` on Linux, `~/Library/Application Support/VoiceTranslateEngine` on macOS. Nothing is installed system-wide. No graphics card or no wish to download? Pick **Groq** on the Speech tab with a free key from [console.groq.com](https://console.groq.com).
 
+CurseForge does not let a mod download programs, so the CurseForge version has no install button. Download `voice-translate-engine-setup.zip` from the [releases on GitHub](https://github.com/imsawiq/voice-translate/releases/latest), unpack it and run `install-windows.bat`, or `bash install.sh` on Linux and macOS. It does the same steps as the button and puts the engine in the same folder; `add-voice-copying.bat` and `add-nvidia-gpu.bat` add the optional parts.
+
 ### 🔒 Where your voice goes
 
 - **Speech engine on your PC** (default): other players' voices and your own are recognised on your computer and never leave it.
@@ -94,6 +96,8 @@ Speech recognition: [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakee
 4. Чтобы слушать переводы или отправлять свою речь переводом, откройте вкладку **Озвучка**. Голоса Piper скачиваются сами, около 60 МБ на язык. Для **Копировать голоса** там нужна ещё одна установка, около 450 МБ.
 
 Всё лежит в одной папке, общей для всех сборок Minecraft: `%LOCALAPPDATA%\VoiceTranslateEngine` на Windows, `~/.local/share/voice-translate-engine` на Linux, `~/Library/Application Support/VoiceTranslateEngine` на macOS. В систему ничего не ставится. Нет видеокарты или не хочется качать? Выберите **Groq** на вкладке «Речь» и вставьте бесплатный ключ с [console.groq.com](https://console.groq.com).
+
+CurseForge не разрешает модам скачивать программы, поэтому в версии с CurseForge нет кнопки установки. Скачайте `voice-translate-engine-setup.zip` из [релизов на GitHub](https://github.com/imsawiq/voice-translate/releases/latest), распакуйте и запустите `install-windows.bat`, на Linux и macOS — `bash install.sh`. Он делает то же, что кнопка, и кладёт движок в ту же папку; `add-voice-copying.bat` и `add-nvidia-gpu.bat` добавляют необязательные части.
 
 ### 🔒 Куда уходит голос
 

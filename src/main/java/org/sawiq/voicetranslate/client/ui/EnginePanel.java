@@ -1,10 +1,12 @@
 package org.sawiq.voicetranslate.client.ui;
 
 import java.io.IOException;
+import java.net.URI;
 import java.util.function.Supplier;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import org.sawiq.voicetranslate.VoiceTranslate;
+import org.sawiq.voicetranslate.client.compat.ClientAccess;
 import org.sawiq.voicetranslate.client.compat.WidgetVisibility;
 import org.sawiq.voicetranslate.engine.EngineInstaller;
 import org.sawiq.voicetranslate.engine.LocalEngine;
@@ -12,8 +14,14 @@ import org.sawiq.voicetranslate.engine.LocalEngine;
 /**
  * An engine's status line, progress bar and install / cancel / remove
  * button, the same for speech recognition and for the voice.
+ *
+ * <p>In the CurseForge build the mod cannot install the engine; the button
+ * opens the page with the engine setup instead, and a note says what the
+ * setup is and how to run it.</p>
  */
 final class EnginePanel {
+    /** The releases on the mod's own GitHub page, each with voice-translate-engine-setup.zip attached. */
+    private static final URI SETUP_PAGE = URI.create("https://github.com/imsawiq/voice-translate/releases/latest");
     /** Removing deletes gigabytes of downloads, so it takes a second click within this time. */
     private static final long CONFIRM_WINDOW_MILLIS = 4_000L;
     private static final int BAR_HEIGHT = 4;
@@ -44,6 +52,10 @@ final class EnginePanel {
                 .bounds(0, 0, SettingsList.CONTROL_WIDTH, SettingsList.WIDGET_HEIGHT).build();
         list.row(action);
         list.everyTick(() -> updateButton(action));
+        if (!this.engine.installer().canInstall()) {
+            list.text(Component.translatable(EngineStatusText.key(this.engine.installer().component(), "setup_note")),
+                    UiPaint.DIM);
+        }
     }
 
     /** A real bar while a size is known, a sweep while something runs for an unknown time, nothing at rest. */
@@ -64,6 +76,10 @@ final class EnginePanel {
     }
 
     private void onButton() {
+        if (needsSetup()) {
+            ClientAccess.openLink(SETUP_PAGE);
+            return;
+        }
         EngineInstaller installer = this.engine.installer();
         switch (installer.progress().state()) {
             case NOT_INSTALLED, FAILED -> installer.install();
@@ -83,6 +99,13 @@ final class EnginePanel {
             case UNSUPPORTED -> {
             }
         }
+    }
+
+    /** Whether the button should send the player to the setup: a build without the installer, and nothing usable on disk. */
+    private boolean needsSetup() {
+        EngineInstaller installer = this.engine.installer();
+        return !installer.canInstall() && installer.progress().state() != EngineInstaller.State.UNSUPPORTED
+                && (!installer.isInstalled() || this.engine.status().get().phase() == LocalEngine.Phase.OUTDATED);
     }
 
     private void uninstall() {
@@ -105,7 +128,7 @@ final class EnginePanel {
     private void updateButton(Button button) {
         EngineInstaller.State state = this.engine.installer().progress().state();
         boolean isRemoveArmed = System.currentTimeMillis() < this.removeArmedUntil;
-        String name = switch (state) {
+        String name = needsSetup() ? "get" : switch (state) {
             case NOT_INSTALLED -> "install";
             case FAILED -> "retry";
             case INSTALLING -> "cancel";
@@ -115,7 +138,7 @@ final class EnginePanel {
         button.setMessage(Component.translatable(EngineStatusText.key(this.engine.installer().component(), name)));
         if (WidgetVisibility.isVisible(button)) {
             button.active = state != EngineInstaller.State.UNSUPPORTED
-                    && (this.canRemove || state != EngineInstaller.State.INSTALLED);
+                    && (this.canRemove || state != EngineInstaller.State.INSTALLED || needsSetup());
         }
     }
 }

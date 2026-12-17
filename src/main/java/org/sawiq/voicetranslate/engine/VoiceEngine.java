@@ -114,6 +114,9 @@ public final class VoiceEngine implements AutoCloseable {
         }
         if (this.installer.needsUpdate()) {
             this.process.stop();
+            if (!this.installer.canInstall()) {
+                return LocalEngine.Status.of(LocalEngine.Phase.OUTDATED);
+            }
             this.installer.install();
             return new LocalEngine.Status(LocalEngine.Phase.INSTALLING, -1, "", "", "");
         }
@@ -134,6 +137,7 @@ public final class VoiceEngine implements AutoCloseable {
                 return this.status;
             }
             try {
+                this.installer.copyScripts();
                 this.process.start(List.of());
                 return LocalEngine.Status.of(LocalEngine.Phase.STARTING);
             } catch (IOException exception) {

@@ -82,10 +82,13 @@ public final class GuideScreen extends CompatScreen {
             }
             case ENGINE -> {
                 // The button right under the first sentence, so it is on screen in a small window too.
-                paragraph(key + ".why");
+                boolean canInstall = VoiceTranslateClient.INSTANCE.engine().installer().canInstall();
+                paragraph(key + (canInstall ? ".why" : ".why_setup"));
                 this.enginePanel.build(this.list);
                 this.list.gap(4);
-                paragraph(key + ".press");
+                if (canInstall) {
+                    paragraph(key + ".press");
+                }
                 hint(key + ".any_computer");
             }
             case LANGUAGE -> {

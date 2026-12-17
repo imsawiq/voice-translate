@@ -29,8 +29,9 @@ public final class EngineStatusText {
         EngineComponent component = installer.component();
         return switch (status.phase()) {
             case UNSUPPORTED -> Component.translatable(key(component, "unsupported"));
-            case NOT_INSTALLED -> Component.translatable(key(component, "not_installed"));
+            case NOT_INSTALLED -> Component.translatable(key(component, installer.canInstall() ? "not_installed" : "not_installed_setup"));
             case INSTALLING -> installing(component, installer.progress());
+            case OUTDATED -> Component.translatable(key(component, "outdated"));
             case STOPPED -> Component.translatable(key(component, "stopped"));
             case STARTING -> Component.translatable(key(component, "starting"));
             case DOWNLOADING_MODEL -> Component.translatable(key(component, "downloading"), status.model(),
@@ -53,7 +54,7 @@ public final class EngineStatusText {
         return switch (status.phase()) {
             case READY -> UiPaint.GREEN;
             case FAILED, UNSUPPORTED -> UiPaint.RED;
-            case INSTALLING, STARTING, DOWNLOADING_MODEL, LOADING_MODEL -> UiPaint.YELLOW;
+            case INSTALLING, STARTING, DOWNLOADING_MODEL, LOADING_MODEL, OUTDATED -> UiPaint.YELLOW;
             case NOT_INSTALLED, STOPPED -> UiPaint.TEXT;
         };
     }

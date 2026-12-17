@@ -39,6 +39,8 @@ public final class LocalEngine implements AutoCloseable {
         UNSUPPORTED,
         NOT_INSTALLED,
         INSTALLING,
+        /** Installed for an older mod version, in a build that cannot update it: the player runs the new setup. */
+        OUTDATED,
         STOPPED,
         STARTING,
         DOWNLOADING_MODEL,
@@ -206,6 +208,9 @@ public final class LocalEngine implements AutoCloseable {
         }
         if (this.installer.needsUpdate()) {
             this.process.stop();
+            if (!this.installer.canInstall()) {
+                return Status.of(Phase.OUTDATED);
+            }
             this.installer.install();
             return new Status(Phase.INSTALLING, -1, "", "", "");
         }
@@ -233,6 +238,7 @@ public final class LocalEngine implements AutoCloseable {
     private Status startProcess() {
         String model = resolveModel(this.wantedModel);
         try {
+            this.installer.copyScripts();
             this.process.start(List.of("--model", model, "--device", this.wantedDevice));
             return new Status(Phase.STARTING, -1, model, "", "");
         } catch (IOException exception) {

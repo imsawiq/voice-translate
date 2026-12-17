@@ -1,7 +1,6 @@
 package org.sawiq.voicetranslate.engine;
 
 import java.nio.file.Path;
-import java.util.List;
 
 /**
  * The two parts of the local engine, each with a Python environment of its
@@ -35,29 +34,13 @@ public enum EngineComponent {
         this.cpuDownloadMegabytes = cpuDownloadMegabytes;
     }
 
+    String id() {
+        return this.id;
+    }
+
+    /** Written into the install's marker file; the engine setup on GitHub writes the same numbers. */
     String version() {
         return this.version;
-    }
-
-    /** The pinned package list for this computer, one of the files bundled in the mod jar. */
-    String requirementsFile(PackageSet packages) {
-        boolean isGpu = packages == PackageSet.CUDA;
-        return switch (this) {
-            case SPEECH -> isGpu ? "requirements-cuda.txt" : "requirements-cpu.txt";
-            case VOICE -> "requirements-voice.txt";
-        };
-    }
-
-    /**
-     * Extra uv arguments. The voice copying packages come partly from
-     * PyTorch's own index, which carries no upload dates, so they are pinned
-     * to exact versions instead of being cut off by date.
-     */
-    List<String> installArguments() {
-        return switch (this) {
-            case SPEECH -> List.of("--exclude-newer", EnginePaths.PACKAGES_PUBLISHED_BEFORE);
-            case VOICE -> List.of("--index-strategy", "unsafe-best-match");
-        };
     }
 
     /** Roughly what the packages and the model download, for telling the player before they agree. */
@@ -80,13 +63,6 @@ public enum EngineComponent {
                 : environmentDirectory().resolve("bin").resolve("python");
     }
 
-    /** The console Python uv installs packages for. */
-    Path pythonForInstall() {
-        return EnginePaths.isWindows()
-                ? environmentDirectory().resolve("Scripts").resolve("python.exe")
-                : environmentDirectory().resolve("bin").resolve("python");
-    }
-
     Path marker() {
         return EnginePaths.root().resolve(this == SPEECH ? "installed.properties" : "installed-" + this.id + ".properties");
     }
@@ -97,10 +73,6 @@ public enum EngineComponent {
 
     String logName() {
         return this == SPEECH ? "engine-output.log" : this.id + "-output.log";
-    }
-
-    String installLogName() {
-        return this == SPEECH ? "install.log" : "install-" + this.id + ".log";
     }
 
     /** Where the component keeps the models it downloads. */
