@@ -4,6 +4,6 @@
   "version": "1",
   "environment": "*",
   "entrypoints": {
-    "fabric-client-gametest": ["check.VoiceTranslateCheck"]
+    "fabric-client-gametest": ["check.VoiceTranslateCheck", "check.GalleryShots"]
   }
 }

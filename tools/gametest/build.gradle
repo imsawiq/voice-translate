@@ -14,8 +14,9 @@ dependencies {
     minecraft "com.mojang:minecraft:26.3"
     implementation "net.fabricmc:fabric-loader:0.19.3"
     implementation "net.fabricmc.fabric-api:fabric-api:0.161.0+26.3"
-    // The jar under test, built first with build-all.bat or :26.3.x-fabric:buildAndCollect.
-    implementation fileTree("../../dist") { include "voice-translate-fabric-*+26.3.jar"; exclude "*-sources.jar" }
+    // The jar under test, built first with build-all.bat or :26.3.x-fabric:buildAndCollect;
+    // -Pjars=../../dist/curseforge checks the CurseForge build instead.
+    implementation fileTree(findProperty("jars") ?: "../../dist") { include "voice-translate-fabric-*+26.3.jar"; exclude "*-sources.jar" }
     implementation "maven.modrinth:simple-voice-chat:fabric-2.6.23+26.3"
 }
 
