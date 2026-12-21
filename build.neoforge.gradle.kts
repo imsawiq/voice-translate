@@ -91,6 +91,7 @@ tasks {
             "minecraft" to project.property("mod.mc_compat").toString(),
             "voicechat" to project.property("deps.voicechat_compat").toString(),
             "plasmovoice" to project.property("deps.plasmovoice_compat").toString(),
+            "neoforge" to (project.findProperty("deps.neo_compat")?.toString() ?: "[1,)"),
             "icon_key" to iconKey
         )
         inputs.properties(props)

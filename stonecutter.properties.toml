@@ -67,7 +67,7 @@ deps.plasmovoice = "neoforge-26.3-2.1.17"
 deps.plasmovoice_compat = "[2.1.17,)"
 
 ["26.4.x"]
-mod.mc_releases = ["26.4"]
+mod.mc_releases = ["26.4", "26.4.1"]
 
 [fabric."26.4.x"]
 mod.mc_compat = "~26.4"
@@ -84,8 +84,11 @@ loomx.loom_version = "1.19-SNAPSHOT"
 # NeoForge 26.4 build of Plasmo Voice exists.
 [neoforge."26.4.x"]
 mod.mc_compat = "[26.4, 26.5)"
-deps.neo_loader = "26.4.0.0-beta"
+# 26.4.0.6-beta renamed the GUI layers to HUD layers; build against a NeoForge past that.
+deps.neo_loader = "26.4.0.34-beta"
+deps.neo_compat = "[26.4.0.6-beta,)"
 deps.voicechat = "neoforge-2.6.27+26.4"
 deps.voicechat_compat = "[2.6.27,)"
 deps.plasmovoice = "fabric-26.4-2.2.0-beta.4+3196df8"
 deps.plasmovoice_compat = "[2.2.0-beta.4,)"
+

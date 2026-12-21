@@ -11,10 +11,18 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+//? if >=26.4 {
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+//?} else {
+/^import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+^///?}
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+//? if >=26.4 {
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+//?} else {
+/^import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+^///?}
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 import org.sawiq.voicetranslate.VoiceTranslate;
@@ -50,8 +58,14 @@ public final class VoiceTranslateNeoForge {
         this.keys.all().forEach(event::register);
     }
 
-    private void registerLayers(RegisterGuiLayersEvent event) {
+    // NeoForge 26.4.0.6-beta renamed the GUI layers to HUD layers; the methods stayed the same.
+    //? if >=26.4 {
+    private void registerLayers(RegisterHudLayersEvent event) {
+        event.registerBelow(VanillaHudLayers.CHAT,
+    //?} else {
+    /^private void registerLayers(RegisterGuiLayersEvent event) {
         event.registerBelow(VanillaGuiLayers.CHAT,
+    ^///?}
                 Identifier.fromNamespaceAndPath(VoiceTranslate.MOD_ID, "captions"), HudLayer::render);
     }
 

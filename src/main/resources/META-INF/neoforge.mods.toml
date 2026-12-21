@@ -18,7 +18,7 @@ config = "voice-translate.mixins.json"
 [[dependencies.${id}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[1,)"
+versionRange = "${neoforge}"
 ordering = "NONE"
 side = "CLIENT"
 

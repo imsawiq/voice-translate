@@ -28,7 +28,7 @@
 
 - **Simple Voice Chat** or **Plasmo Voice** (or both) — at least one.
 - **Fabric API** — Fabric builds only.
-- Minecraft **26.1 – 26.4**.
+- Minecraft **26.1 – 26.4.1**.
 
 ### 🎮 Getting started
 
@@ -86,7 +86,7 @@ Speech recognition: [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakee
 
 - **Simple Voice Chat** или **Plasmo Voice** (или оба) — хотя бы один.
 - **Fabric API** — только для Fabric.
-- Minecraft **26.1 – 26.4**.
+- Minecraft **26.1 – 26.4.1**.
 
 ### 🎮 С чего начать
 
